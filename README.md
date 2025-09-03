@@ -18,6 +18,13 @@ Asisten karir yang ramah untuk membantu pelamar kerja mempersiapkan interview de
 
 ### Opsi 1: Menggunakan script setup
 
+1. Clone repository:
+```bash
+git clone https://github.com/username-anda/agentic-workflow.git
+cd agentic-workflow
+```
+
+2. Jalankan setup script
 ```bash
 # Untuk Windows
 .\setup.bat
@@ -60,3 +67,4 @@ uv run main.py
 3. Tunggu asisten melakukan riset dan menghasilkan cheat sheet untuk persiapan interview Anda
 
 4. Cheat sheet akan disimpan dalam file .md
+
