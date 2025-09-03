@@ -1,7 +1,6 @@
 from utils import tavily_client
 from utils import openai_client
 import json
-from loguru import logger
 from datetime import datetime, timedelta
 
 def search_news(keyword: str):

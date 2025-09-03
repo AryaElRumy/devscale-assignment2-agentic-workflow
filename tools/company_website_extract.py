@@ -1,7 +1,6 @@
 from utils import tavily_client
 from utils import openai_client
 import json
-from loguru import logger
 
 def generate_cheatsheet_from_company_website(company_website: str):
 
