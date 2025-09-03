@@ -10,12 +10,12 @@ def generate_cheatsheet_from_company_website(company_website: str):
     format="text"
 )
     results = response.get("results")
-    logger.debug(results)
 
     SYSTEM_PROMPT = """
     Buatkan cheatsheet mengenai visi misi perusahaan, values perusahaan, product/services yang dijual/dilakukan perusahaan dan semua hal penting yang menurut kamu perlu diketahui calon karyawan.
     #PENTING
     Jangan mengubah visi, misi, dan core perusahaan, instead buat section terpisah untuk menganalisis visi misi dan core values perusahaan dengan bahasa yang santai dan mudah dipahami.
+    Utamakan data yang di dapat dari alamat /about atau /about-us untuk informasi tentang perusahaan
     """
 
     res = openai_client.chat.completions.create(

@@ -1,4 +1,5 @@
 from tools.company_website_extract import generate_cheatsheet_from_company_website, generate_cheatsheet_from_company_website_def
+from tools.company_latest_news import search_news, search_news_def
 from utils import openai_client
 from tools.broadcast import broadcast_def, broadcast
 import json
@@ -6,7 +7,8 @@ from loguru import logger
 
 tools = [
     broadcast_def,
-    generate_cheatsheet_from_company_website_def
+    generate_cheatsheet_from_company_website_def,
+    search_news_def
 ]
 
 def execute_function(function_name, function_args):
@@ -14,6 +16,8 @@ def execute_function(function_name, function_args):
         return broadcast(function_args["message"])
     elif function_name == "generate_cheatsheet_from_company_website":
         return generate_cheatsheet_from_company_website(function_args["company_website"])
+    elif function_name == "search_news":
+        return search_news(function_args["keyword"])
     else:
         raise ValueError(f"Unknown function: {function_name}")
 
@@ -24,12 +28,13 @@ def execute_workflow(company_website: str):
     bentuk cheat sheet.
     #GUIDELINES
     1. Lakukan ekstraksi informasi dari website perusahaan yang akan dilamar si pelamar dan buatkan cheatsheet mengenai visi misi perusahaan, values perusahaan, product/services yang dijual/dilakukan perusahaan dan semua hal penting yang menurut kamu perlu diketahui calon karyawan.
-
+    2. Lakukan pencarian berita mengenai perusahaan, produk, atau layanan yang akan dilamar si pelamar dan tambahkan ke dalam cheatsheet mengenai berita-berita yang relevan dengan perusahaan tersebut yang akan membantu calon kandidat atau sekedar menjadi bahan perbincangan dengan recruiter.
+    3. Buatkan Final Cheat Sheet berisi semua informasi yang telah kamu dapatkan dari dua tahap sebelumnya.
     #PENTING
     1. PASTIKAN KAMU MELAKUKAN BROADCAST PADA SETIAP TAHAP
     2. PESAN BROADCAST HARUS JELAS DAN RINGKAS
     3. SELALU GUNAKAN FUNCTION CALLS KETIKA DIPERLUKAN
-    4. JANGAN BERHENTI SAMPAI KAMU MENGHASILKAN CHEATSHEET
+    4. JANGAN BERHENTI SAMPAI KAMU MENGHASILKAN FINAL CHEATSHEET
     """
 
     messages=[
@@ -68,8 +73,12 @@ def execute_workflow(company_website: str):
                 })
         else:
             logger.info("no function calling")
-            print(f"Assistant: {message.content}")
+            # Write the final cheatsheet to a markdown file
+            with open('final_cheatsheet.md', 'w', encoding='utf-8') as f:
+                f.write(message.content)
+            print("Career Buddy: Final cheatsheet has been saved to final_cheatsheet.md")
             break
 
 if __name__ == "__main__":
-    execute_workflow("https://www.grab.com/id/")
+    website_url = input("masukkan url website perusahaan yang kamu apply (klik kanan untuk paste dari clipboard): ")
+    execute_workflow(website_url)
